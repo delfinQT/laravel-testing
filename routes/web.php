@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\HelloController;
 use App\Http\Controllers\PageController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/hello', [HelloController::class, 'index']);
 Route::get('/hello/{name}', [HelloController::class, 'name']);
@@ -18,3 +19,6 @@ Route::get('/hello/{name}', [HelloController::class, 'name']);
 
 Route::get('/about', [PageController::class, 'about']);
 Route::get('/team', [PageController::class, 'team']);
+
+Route::redirect('/', '/equipment');
+Route::resource('equipment', EquipmentController::class)->except('show');
